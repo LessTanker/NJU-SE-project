@@ -1,0 +1,56 @@
+@startuml
+
+skinparam shadowing false
+skinparam activityBackgroundColor #F1F1F1
+skinparam activityBorderColor #777777
+skinparam activityDiamondBackgroundColor #FFFFFF
+skinparam activityDiamondBorderColor #777777
+skinparam ArrowColor #222222
+skinparam defaultFontName Microsoft YaHei
+
+start
+:用户登录系统;
+:卖家填写商品信息并提交审核;
+:校验商品信息并进行审核;
+
+if (审核通过？) then (是)
+  :商品上架，记录审核结果;
+else (否)
+  :显示驳回或校验原因，保留商品记录;
+  stop
+endif
+
+:买家查询商品并申请预约;
+if (满足预约条件且商品可预约？) then (是)
+  :创建待确认预约并占用商品;
+else (否)
+  :提示失败原因并记录日志;
+  stop
+endif
+
+:等待卖家处理、任一方取消\n或满24小时未接受;
+if (卖家在24小时内接受？) then (是)
+  :预约变为已确认，双方可查看联系方式;
+else (否)
+  :记录拒绝、取消或超时结果;
+  :释放正常商品，保留预约及操作记录;
+  stop
+endif
+
+repeat
+  :任一方确认线下交接或申请取消;
+  if (任一方取消？) then (是)
+    :取消预约，释放正常商品并隐藏联系方式;
+    :保存取消结果及操作记录;
+    stop
+  else (否)
+    :保存当前一方的交接确认;
+  endif
+repeat while (双方均已确认？) is (否) not (是)
+
+:完成预约，商品标记为已售出\n并生成唯一成交记录;
+:保存成交及操作日志;
+:双方查看交易结果;
+stop
+
+@enduml

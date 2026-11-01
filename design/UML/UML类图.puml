@@ -1,0 +1,141 @@
+@startuml
+
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 10
+skinparam nodesep 40
+skinparam ranksep 25
+skinparam minClassWidth 180
+skinparam packageStyle rectangle
+skinparam packageBorderColor transparent
+skinparam packageBackgroundColor transparent
+hide empty members
+hide stereotype
+
+<style>
+.layout {
+  BackgroundColor transparent
+  LineColor transparent
+  FontColor transparent
+  MinimumWidth 1
+}
+</style>
+
+package " " as Business {
+  abstract class User {
+    - id : ID
+    - username : String
+    - passwordHash : String
+    - contactInfo : String
+    - accountStatus : String
+    + register()
+    + login()
+    + logout()
+  }
+
+  class RegularUser {
+    -- Selling --
+    + createItem(data)
+    + editItem(item, data)
+    + submitItem(item)
+    + takeOffShelf(item)
+    -- Buying and History --
+    + reserveItem(item, requestId)
+    + getMyReservations(filters)
+    + getMyTrades(filters)
+  }
+
+  class Admin {
+    + reviewItem(item, decision, reason)
+    + removeViolation(item, reason)
+    + disableUser(user, reason)
+    + inspectPrivateRecord(target, reason)
+    + viewLogs(filters)
+    + viewStatistics(period)
+  }
+
+  class Item {
+    - id : ID
+    - title : String
+    - category : String
+    - description : String
+    - images : List<String>
+    - price : Decimal
+    - status : String
+    - publishedAt : DateTime [0..1]
+    + updateDetails(actor, data)
+    + submitForReview(actor)
+    + withdrawReview(actor)
+    + takeOffShelf(actor)
+    + applyReview(admin, decision, reason)
+    + removeViolation(admin, reason)
+    + getDetails(viewer)
+    + search(viewer, filters)
+  }
+
+  class Reservation {
+    - id : ID
+    - buyer : RegularUser
+    - requestId : String
+    - reservedPrice : Decimal
+    - itemSnapshot : String
+    - status : String
+    - appliedAt : DateTime
+    - acceptedAt : DateTime [0..1]
+    - buyerConfirmedAt : DateTime [0..1]
+    - sellerConfirmedAt : DateTime [0..1]
+    + accept(seller)
+    + reject(seller)
+    + cancel(actor, reason)
+    + confirmHandover(actor)
+    + expire(now)
+    + isActive()
+  }
+
+  class Log {
+    - id : ID
+    - actorId : ID [0..1]
+    - actorType : String
+    - operationType : String
+    - targetType : String
+    - targetId : ID
+    - occurredAt : DateTime
+    - beforeState : String [0..1]
+    - afterState : String [0..1]
+    - result : String
+    - reason : String [0..1]
+    + append(event)
+    + query(admin, filters)
+    + getDetails(admin, id)
+    + findByTarget(admin, type, id)
+  }
+
+  class Trade {
+    - id : ID
+    - finalPrice : Decimal
+    - completedAt : DateTime
+    + getDetails(viewer)
+    + countCompleted(admin, period)
+  }
+
+  User <|-- RegularUser
+  User <|-- Admin
+  RegularUser "1" --> "0..*" Item : owns
+  Admin --> Item : moderates
+  class " " as LayoutAnchor <<layout>>
+  hide LayoutAnchor circle
+  hide LayoutAnchor members
+  RegularUser -[hidden]left- LayoutAnchor
+  LayoutAnchor -[hidden]left- Admin
+  User -[hidden]-> LayoutAnchor
+  LayoutAnchor -[hidden]-> Item
+  Item "1" -left-> "0..*" Reservation : <color:transparent>..............</color> has
+  Reservation "1" -up-> "0..1" Trade : produces
+
+
+
+  hide Log fields
+  Trade -[hidden]right-> Log
+}
+
+@enduml

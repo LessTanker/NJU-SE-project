@@ -1,0 +1,51 @@
+@startuml
+
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam sequenceParticipantBackgroundColor #E7E5F1
+skinparam sequenceParticipantBorderColor #777777
+skinparam sequenceActorBackgroundColor #E7E5F1
+skinparam sequenceActorBorderColor #555555
+skinparam sequenceLifeLineBorderColor #999999
+skinparam sequenceArrowColor #222222
+
+<style>
+participant {
+  Padding 20
+}
+</style>
+
+actor "卖家" as Seller
+actor "买家" as Buyer
+actor "管理员" as Admin
+participant "Item" as Item
+participant "Reservation" as Reservation
+participant "Trade" as Trade
+participant "Log" as Log
+
+Seller -> Item : 提交商品信息并申请审核
+Admin -> Item : 审核通过
+Item -> Log : 记录审核结果
+
+Buyer -> Item : 查询商品（筛选条件）
+Item --> Buyer : 返回在售商品及详情
+Buyer -> Reservation : 申请预约（商品、请求标识）
+Reservation -> Item : 校验并占用商品
+Reservation -> Reservation : 保存待确认预约\n及预约时的价格快照
+Reservation -> Log : 记录预约结果
+Reservation --> Buyer : 预约成功，等待卖家确认
+
+Seller -> Reservation : 接受预约（未满24小时）
+Reservation -> Reservation : 预约改为已确认\n向双方开放联系方式
+
+Buyer -> Reservation : 确认线下交接
+Reservation --> Buyer : 保存确认时间，等待另一方
+Seller -> Reservation : 确认线下交接
+Reservation -> Trade : 双方均已确认，按预约价生成成交
+Reservation -> Item : 将商品标记为已售出
+Reservation -> Reservation : 将预约标记为已完成
+Reservation -> Log : 记录成交结果
+Reservation --> Buyer : 返回成交结果
+Reservation --> Seller : 返回成交结果
+
+@enduml

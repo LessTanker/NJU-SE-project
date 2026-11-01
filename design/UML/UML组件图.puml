@@ -1,0 +1,72 @@
+@startuml
+
+left to right direction
+skinparam ranksep 35
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam packageBackgroundColor white
+skinparam packageBorderColor #222222
+skinparam databaseBackgroundColor white
+skinparam databaseBorderColor #222222
+skinparam ArrowColor #333333
+
+' Independent contents let the outer shapes connect at their geometric centers.
+' Half-scale symbols with double-size text retain 14 px labels and reduce the
+' UML2 symbol's fixed padding; the component icon is preserved.
+!procedure $compactContents()
+  top to bottom direction
+  scale 0.5
+  skinparam defaultFontName Arial
+  skinparam defaultFontSize 28
+  skinparam componentStyle uml2
+  skinparam componentBackgroundColor #F1F1F1
+  skinparam componentBorderColor #999999
+  skinparam componentBorderThickness 2
+  skinparam nodesep 8
+  skinparam ranksep 8
+  skinparam backgroundColor transparent
+  skinparam shadowing false
+!endprocedure
+
+package Frontend [
+{{
+  $compactContents()
+  [RegularUser UI] as UserUI
+  [Admin UI] as AdminUI
+  UserUI -[hidden]down-> AdminUI
+}}
+]
+
+package Backend [
+{{
+  $compactContents()
+  [Account & Access] as Auth
+  [Item Management] as Items
+  [Reservation & Trade] as Trading
+  [Audit Log] as Audit
+  Auth -[hidden]down-> Items
+  Items -[hidden]down-> Trading
+  Trading -[hidden]down-> Audit
+}}
+]
+
+database DB [
+<b>Database</b>
+{{
+  $compactContents()
+  [User] as UserData
+  [Item] as ItemData
+  [Reservation] as ReservationData
+  [Trade] as TradeData
+  [Log] as LogData
+  UserData -[hidden]down-> ItemData
+  ItemData -[hidden]down-> ReservationData
+  ReservationData -[hidden]down-> TradeData
+  TradeData -[hidden]down-> LogData
+}}
+]
+
+Frontend --> Backend
+Backend --> DB
+
+@enduml
