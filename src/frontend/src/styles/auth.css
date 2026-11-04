@@ -1,0 +1,145 @@
+/* 登录与注册页面。 */
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  margin: 45px auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 1050px;
+  min-height: 590px;
+  background: #fff;
+}
+.auth-story {
+  padding: 48px 40px 30px;
+  background: #eef3e4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.auth-story h1 {
+  font-size: 32px;
+  line-height: 1.75;
+  font-weight: 500;
+  margin: 18px 0;
+  color: #5d7750;
+}
+.auth-story > p {
+  font-size: 11px;
+  color: #93a382;
+  line-height: 2.1;
+  position: relative;
+  z-index: 1;
+}
+.auth-story > img {
+  height: 240px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin: 10px 0;
+}
+.auth-story > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: #99a987;
+  margin-top: auto;
+}
+.auth-form {
+  padding: 55px 43px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+.auth-form h2 {
+  font-size: 23px;
+  font-weight: 500;
+  margin: 11px 0 13px;
+}
+.auth-form > p {
+  font-size: 11px;
+  color: #a3ae95;
+}
+.auth-form form {
+  margin-top: 7px;
+}
+.auth-form form > .button {
+  width: 100%;
+  margin-top: 27px;
+  min-height: 42px;
+}
+.auth-switch {
+  font-size: 10px !important;
+  margin-top: 24px !important;
+  text-align: center;
+}
+.auth-switch > a {
+  color: #74905e;
+  margin-left: 7px;
+}
+.demo-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 10px;
+  color: #9aa98c;
+  padding: 15px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  margin-top: 25px;
+}
+@media (max-width: 1000px) {
+  .auth-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .auth-story {
+    padding: 40px 30px;
+  }
+  .auth-story h1 {
+    font-size: 27px;
+  }
+  .auth-form {
+    padding: 40px 30px;
+  }
+  .auth-story > p {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .auth-layout {
+    display: flex;
+    flex-direction: column;
+    margin: 25px 0;
+    min-height: 0;
+  }
+  .auth-story {
+    padding: 25px 23px;
+  }
+  .auth-story h1 {
+    font-size: 25px;
+    line-height: 1.5;
+    margin: 13px 0;
+  }
+  .auth-story > p {
+    font-size: 9px;
+  }
+  .auth-story > img,
+  .auth-story > span:last-child {
+    display: none;
+  }
+  .auth-form {
+    padding: 30px 23px;
+  }
+  .auth-form h2 {
+    font-size: 22px;
+  }
+  .auth-form > p {
+    font-size: 10px;
+  }
+  .auth-form form {
+    margin-top: 3px;
+  }
+}

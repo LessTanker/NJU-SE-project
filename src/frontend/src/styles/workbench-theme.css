@@ -1,0 +1,228 @@
+/* 个人工作台与管理后台的共享字号、控件尺寸；在页面样式之后统一应用。 */
+:is(.workbench, .admin-modal) {
+  --workbench-title: 32px;
+  --workbench-section: 19px;
+  --workbench-body: 16px;
+  --workbench-caption: 14px;
+  --workbench-small: 12px;
+}
+:is(.workbench, .admin-modal) .sidebar-person > strong {
+  font-size: 18px;
+}
+:is(.workbench, .admin-modal) .sidebar nav > a {
+  font-size: var(--workbench-body);
+}
+:is(.workbench, .admin-modal) .page-heading h1 {
+  font-size: var(--workbench-title);
+  margin-top: 0;
+}
+:is(.workbench, .admin-modal) .page-heading p {
+  font-size: 15px;
+}
+:is(.workbench, .admin-modal) .eyebrow {
+  font-size: var(--workbench-small);
+}
+:is(.workbench, .admin-modal) .profile-avatar > div > strong {
+  font-size: 22px;
+}
+:is(.workbench, .admin-modal) .field {
+  font-size: var(--workbench-body);
+  line-height: 1.6;
+}
+:is(.workbench, .admin-modal) .field input,
+:is(.workbench, .admin-modal) .field select,
+:is(.workbench, .admin-modal) .field textarea {
+  font-size: 16px;
+  padding: 12px 14px;
+}
+:is(.workbench, .admin-modal) .field > small,
+:is(.workbench, .admin-modal) .muted {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .form-panel h2,
+:is(.workbench, .admin-modal) .panel-toolbar h2 {
+  font-size: var(--workbench-section);
+}
+:is(.workbench, .admin-modal) .button {
+  font-size: var(--workbench-body);
+  min-height: 46px;
+  padding: 11px 19px;
+}
+:is(.workbench, .admin-modal) .text-button {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .panel-toolbar select,
+:is(.workbench, .admin-modal) .badge {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .badge {
+  padding: 6px 9px;
+}
+:is(.workbench, .admin-modal) .panel-toolbar h2 small {
+  font-size: var(--workbench-small);
+}
+:is(.workbench, .admin-modal) .summary-card > div > span {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .summary-card strong {
+  font-size: 32px;
+}
+:is(.workbench, .admin-modal) .summary-card strong > small {
+  font-size: var(--workbench-small);
+}
+:is(.workbench, .admin-modal) .management-info > strong {
+  font-size: var(--workbench-body);
+}
+:is(.workbench, .admin-modal) .management-info > span,
+:is(.workbench, .admin-modal) .reason-text {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .table-price {
+  font-size: 18px;
+}
+:is(.workbench, .admin-modal) .segmented button {
+  font-size: var(--workbench-body);
+}
+:is(.workbench, .admin-modal) .reservation-toolbar > select {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .record-header {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .record-product h3 {
+  font-size: var(--workbench-body);
+}
+:is(.workbench, .admin-modal) .record-product p {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .record-product strong {
+  font-size: 20px;
+}
+:is(.workbench, .admin-modal) .record-product strong > span {
+  font-size: var(--workbench-small);
+}
+:is(.workbench, .admin-modal) .reservation-person > span {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .reservation-person strong {
+  font-size: var(--workbench-body);
+}
+:is(.workbench, .admin-modal) .progress-track > div {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .reservation-notice,
+:is(.workbench, .admin-modal) .reservation-notice > span {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .contact-panel,
+:is(.workbench, .admin-modal) .contact-panel p {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .contact-panel > div > span {
+  font-size: var(--workbench-body);
+}
+:is(.workbench, .admin-modal) .confirmation-row > span,
+:is(.workbench, .admin-modal) .record-reason {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .record-bottom > span,
+:is(.workbench, .admin-modal) .trade-confirmations > span {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .publish-guide li,
+:is(.workbench, .admin-modal) .inline-notice,
+:is(.workbench, .admin-modal) .form-bottom > span {
+  font-size: var(--workbench-caption);
+  line-height: 1.8;
+}
+:is(.workbench, .admin-modal) .upload-area > strong {
+  font-size: var(--workbench-body);
+}
+:is(.workbench, .admin-modal) .upload-area > span {
+  font-size: var(--workbench-caption);
+}
+:is(.workbench, .admin-modal) .empty h3 {
+  font-size: var(--workbench-section);
+}
+:is(.workbench, .admin-modal) .empty p {
+  font-size: var(--workbench-caption);
+}
+
+/* 后台表格、统计与弹窗的字号 */
+.admin-workbench .sidebar-label,
+.admin-workbench .sidebar nav small {
+  font-size: var(--workbench-small);
+}
+.admin-workbench .sidebar-person > span:last-child {
+  font-size: var(--workbench-caption);
+}
+.admin-workbench table,
+.admin-workbench td,
+.admin-workbench th,
+.admin-workbench .small-search input,
+.admin-workbench .log-detail,
+.admin-workbench .bar-row,
+.admin-workbench .completed-stat > p,
+.admin-workbench .panel-footnote,
+.admin-workbench .pagination > span {
+  font-size: var(--workbench-caption);
+}
+.admin-workbench th {
+  font-weight: 500;
+}
+.admin-workbench .table-product > div > strong,
+.admin-workbench .table-user strong,
+.admin-workbench .bar-row > strong {
+  font-size: var(--workbench-body);
+}
+.admin-workbench .table-product small,
+.admin-workbench .log-type,
+.admin-workbench .completed-stat > strong > span {
+  font-size: var(--workbench-small);
+}
+.admin-workbench .stats-panel > h2,
+.admin-modal .modal-title h2,
+.admin-modal .inspection-result h3 {
+  font-size: var(--workbench-section);
+}
+.admin-modal,
+.admin-modal .review-detail p,
+.admin-modal .review-detail dl,
+.admin-modal .inspection-trade > span,
+.admin-modal .demo-accounts span,
+:is(.admin-workbench, .admin-modal) .field-error {
+  font-size: var(--workbench-caption);
+}
+.admin-modal .review-detail h3 {
+  font-size: var(--workbench-section);
+}
+.admin-modal .inspection-trade strong,
+.admin-modal .demo-accounts strong {
+  font-size: var(--workbench-body);
+}
+.admin-modal .review-price {
+  font-size: 26px;
+}
+
+/* 手机端主题 */
+@media (max-width: 760px) {
+  :is(.workbench, .admin-modal) {
+    --workbench-title: 28px;
+    --workbench-section: 18px;
+    --workbench-body: 15px;
+    --workbench-caption: 13px;
+  }
+  :is(.workbench, .admin-modal) .page-heading p {
+    font-size: 14px;
+  }
+  :is(.workbench, .admin-modal) .profile-avatar > div > strong {
+    font-size: 20px;
+  }
+  :is(.workbench, .admin-modal) .button {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .admin-workbench .summary-card > div > span {
+    font-size: var(--workbench-caption);
+  }
+}

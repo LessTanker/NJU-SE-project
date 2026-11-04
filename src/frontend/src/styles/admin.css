@@ -1,0 +1,396 @@
+/* 管理后台：表格、审核与核查弹窗、日志、统计及后台专用布局。 */
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 11px;
+  text-align: left;
+}
+th {
+  font-size: 10px;
+  color: #a0ad91;
+  font-weight: 400;
+  background: #fafcf7;
+  padding: 13px 18px;
+  white-space: nowrap;
+}
+td {
+  padding: 17px 18px;
+  border-bottom: 1px solid #f0f3e9;
+  color: #87987a;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.table-product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 185px;
+}
+.table-product > img {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: #f3f5ee;
+}
+.table-product > div > strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #5c7050;
+}
+.table-product small {
+  display: block;
+  font-size: 8px;
+  color: #b0bba2;
+  margin-top: 5px;
+}
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.table-actions .text-button {
+  font-size: 10px;
+}
+.table-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+.table-user strong {
+  font-size: 11px;
+  font-weight: 400;
+  color: #6e815f;
+}
+.small-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #9cab8a;
+}
+.small-search input {
+  padding: 7px 0;
+  border: 0;
+  font-size: 10px;
+  max-width: 200px;
+}
+
+/* 审核与受限资料核查弹窗 */
+.review-detail {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+.review-detail > img {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #f0f3e9;
+}
+.review-detail h3 {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+.review-price {
+  display: block;
+  font-size: 23px;
+  font-weight: 500;
+  color: #ab865b;
+  margin-top: 10px;
+}
+.review-detail p {
+  font-size: 11px;
+  line-height: 2;
+  color: #a0ad91;
+  margin-top: 15px;
+}
+.review-detail dl {
+  font-size: 10px;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 9px;
+  color: #9eac8f;
+}
+.review-detail dd {
+  margin: 0;
+  color: #778c67;
+}
+.inspection-result {
+  margin-top: 20px;
+}
+.inspection-result .contact-panel {
+  margin-left: 0;
+  margin-right: 0;
+}
+.inspection-result h3 {
+  font-size: 13px;
+  margin: 20px 0 12px;
+}
+.inspection-trade {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.inspection-trade strong {
+  font-size: 12px;
+  font-weight: 500;
+  display: block;
+}
+.inspection-trade > span {
+  display: block;
+  font-size: 10px;
+  color: #a3b092;
+  margin-top: 7px;
+}
+.inspection-result .inline-notice {
+  margin-top: 22px;
+}
+
+/* 日志筛选与统计 */
+.log-filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  padding: 0 20px 21px;
+}
+.log-filters .field {
+  font-size: 10px;
+}
+.log-filters input,
+.log-filters select {
+  font-size: 10px;
+}
+.log-detail {
+  min-width: 180px;
+  max-width: 350px;
+  font-size: 10px;
+}
+.log-type {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: #f2f6eb;
+  color: #8c9f78;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.panel-footnote {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  color: #a3b190;
+  padding: 17px 20px;
+  border-top: 1px solid var(--line);
+}
+.padded {
+  padding: 0 20px 16px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.stats-panel {
+  padding: 25px 23px;
+}
+.stats-panel > h2 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.stats-panel > .muted {
+  font-size: 9px;
+}
+.bar-chart {
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 10px;
+  color: #92a17e;
+}
+.bar-row > span {
+  width: 58px;
+  flex-shrink: 0;
+}
+.bar-row > strong {
+  font-size: 12px;
+  font-weight: 500;
+  width: 16px;
+}
+.bar-track {
+  background: #f3f6ec;
+  border-radius: 4px;
+  height: 13px;
+  flex: 1;
+  overflow: hidden;
+}
+.bar-track > i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.stats-panel .form-grid {
+  gap: 10px;
+}
+.stats-panel input {
+  font-size: 10px;
+  padding: 9px 7px;
+}
+.stats-panel .field {
+  font-size: 9px;
+}
+.completed-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 23px 0 5px;
+  color: #8da278;
+}
+.completed-stat > strong {
+  font-size: 48px;
+  font-weight: 400;
+  margin: 10px 0;
+}
+.completed-stat > strong > span {
+  font-size: 12px;
+  margin-left: 8px;
+}
+.completed-stat > p {
+  font-size: 10px;
+  color: #a6b295;
+}
+.stats-notice {
+  margin-top: 20px;
+}
+.admin-workbench td {
+  overflow-wrap: anywhere;
+}
+.admin-workbench .table-actions {
+  flex-wrap: wrap;
+}
+.admin-workbench .bar-row > span {
+  width: 84px;
+}
+.admin-workbench .bar-row > strong {
+  width: auto;
+  min-width: 24px;
+}
+.admin-workbench .log-filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.admin-workbench .panel-toolbar {
+  flex-wrap: wrap;
+}
+.admin-workbench .management-item {
+  flex-wrap: wrap;
+}
+.admin-workbench .management-info {
+  min-width: 150px;
+  overflow-wrap: anywhere;
+}
+.admin-workbench .detail-page > .button {
+  margin-bottom: 24px;
+}
+.admin-modal .modal-actions {
+  flex-wrap: wrap;
+}
+
+/* 响应式布局：从宽屏到窄屏 */
+@media (max-width: 1100px) {
+  .admin-workbench .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .log-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .review-detail {
+    grid-template-columns: 110px 1fr;
+    gap: 15px;
+  }
+  .review-detail > img {
+    height: 140px;
+  }
+  .review-detail h3 {
+    font-size: 14px;
+  }
+  .review-detail p {
+    font-size: 10px;
+  }
+  .review-detail dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    font-size: 9px;
+  }
+  .review-price {
+    font-size: 19px;
+  }
+  .table-product {
+    min-width: 160px;
+  }
+  .log-filters {
+    gap: 10px;
+    padding: 0 14px 18px;
+  }
+  .log-filters .field {
+    margin-top: 15px;
+  }
+  .log-filters input,
+  .log-filters select {
+    font-size: 9px;
+    padding: 9px 7px;
+  }
+  th,
+  td {
+    padding: 12px 13px;
+  }
+  .stats-panel {
+    padding: 22px 19px;
+  }
+  .stats-panel .field {
+    margin-top: 18px;
+  }
+  .completed-stat {
+    padding-top: 20px;
+  }
+  .stats-notice {
+    font-size: 9px;
+  }
+  .admin-workbench .summary-cards.three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-workbench .summary-card > div {
+    gap: 8px;
+  }
+  .admin-workbench .log-filters,
+  .admin-workbench .stats-panel .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-workbench .small-search input {
+    max-width: 100%;
+  }
+  .admin-modal .review-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

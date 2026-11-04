@@ -1,0 +1,14 @@
+[project]
+name = "campus-market"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "sqlalchemy>=2.0,<2.1",
+  "psycopg[binary]>=3.2,<4",
+  "pwdlib[argon2]>=0.2,<1",
+  "pillow>=11,<13",
+  "tzdata>=2025.1",
+]
+

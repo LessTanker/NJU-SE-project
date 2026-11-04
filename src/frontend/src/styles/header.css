@@ -1,0 +1,248 @@
+/* 顶部导航、品牌标识与账号菜单。 */
+.site-header {
+  height: 83px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.96);
+  position: relative;
+  z-index: 20;
+}
+.header-inner {
+  max-width: 1392px;
+  height: 100%;
+  padding: 0 48px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+}
+.brand-mark svg {
+  width: 46px;
+  height: 46px;
+}
+.brand-light {
+  font-weight: 500;
+  margin-left: 4px;
+}
+.brand-plus {
+  font-size: 0.75em;
+  letter-spacing: 0;
+}
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  margin-left: auto;
+  height: 100%;
+}
+.top-nav a {
+  height: 100%;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  color: #7d867d;
+  position: relative;
+  white-space: nowrap;
+}
+.top-nav a.active {
+  color: var(--green);
+  font-weight: 600;
+}
+.top-nav a.active:after {
+  content: '';
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  width: 13px;
+  height: 2px;
+  background: var(--green);
+  transform: translateX(-50%);
+}
+
+/* 发布入口与账号菜单 */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  margin-left: 23px;
+}
+.header-actions > .button {
+  min-height: 35px;
+  padding: 8px 13px;
+  font-size: 11px;
+}
+.account-menu {
+  position: relative;
+}
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 47px;
+  min-width: 175px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 35px #27352512;
+  border-radius: 10px;
+  z-index: 30;
+}
+.dropdown strong {
+  display: block;
+  font-size: 12px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 5px;
+}
+.dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  font-size: 12px;
+  text-align: left;
+}
+.dropdown button:hover {
+  background: var(--soft);
+}
+.header-actions > .publish-trigger {
+  width: auto;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.header-actions > .publish-trigger svg {
+  width: 20px;
+  height: 20px;
+}
+.account-trigger > .avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
+.account-trigger > svg {
+  width: 27px;
+  height: 27px;
+}
+
+/* 响应式布局：从宽屏到窄屏 */
+@media (max-width: 1250px) {
+  .header-inner {
+    padding-left: 30px;
+    padding-right: 30px;
+    gap: 15px;
+  }
+  .top-nav {
+    gap: 23px;
+  }
+  .header-actions {
+    margin-left: 13px;
+    gap: 16px;
+  }
+}
+@media (max-width: 1000px) {
+  .header-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .top-nav {
+    gap: 17px;
+  }
+  .brand {
+    font-size: 27px;
+  }
+  .header-actions {
+    gap: 13px;
+    margin-left: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .site-header {
+    height: 70px;
+  }
+  .header-inner {
+    padding: 0 18px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 24px;
+    gap: 6px;
+    letter-spacing: 0;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+  .brand-mark svg {
+    width: 36px;
+    height: 36px;
+  }
+  .top-nav {
+    display: none;
+  }
+  .header-actions {
+    margin-left: auto;
+    gap: 16px;
+  }
+  .header-actions > .button {
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+  .header-actions > .button svg {
+    width: 14px;
+  }
+  .header-actions > .publish-trigger {
+    width: auto;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .header-actions > .publish-trigger svg {
+    width: 18px;
+    height: 18px;
+  }
+  .account-trigger {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .account-trigger > .avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}

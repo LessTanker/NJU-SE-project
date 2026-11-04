@@ -1,0 +1,105 @@
+/* 发布商品：页面布局、图片上传与发布指引。 */
+.publish-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 24px;
+}
+.form-section-title {
+  margin-top: 29px;
+}
+.upload-area {
+  height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 1px dashed #ccd8c0;
+  border-radius: 6px;
+  background: #fafcf7;
+  color: #a3b293;
+  gap: 10px;
+  margin-top: 18px;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+.upload-area input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.upload-area:focus-within {
+  outline: 2px solid #63836c;
+  outline-offset: 4px;
+}
+.upload-area > strong {
+  font-size: 11px;
+  font-weight: 400;
+}
+.upload-area > span {
+  font-size: 9px;
+  color: #adb89f;
+}
+.upload-area > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.sample-image-button {
+  margin-top: 10px;
+  font-size: 10px;
+}
+.publish-guide {
+  background: #f0f4e9;
+  padding: 25px 21px;
+  border-radius: 6px;
+  align-self: start;
+}
+.publish-guide h3 {
+  font-size: 23px;
+  line-height: 1.8;
+  font-weight: 400;
+  margin-top: 15px;
+  color: #788c65;
+}
+.publish-guide ul {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.publish-guide li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: #8b9b7b;
+}
+.publish-guide .inline-notice {
+  font-size: 9px;
+  padding: 13px 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid #dee7d3;
+  border-radius: 0;
+}
+@media (max-width: 1250px) {
+  .publish-layout {
+    grid-template-columns: 1fr 190px;
+    gap: 18px;
+  }
+}
+@media (max-width: 1000px) {
+  .publish-layout {
+    grid-template-columns: 1fr;
+  }
+  .publish-guide {
+    display: none;
+  }
+}

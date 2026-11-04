@@ -1,0 +1,36 @@
+/* 跨页面的减少动态效果偏好与打印布局。 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .site-header,
+  .sidebar,
+  .toast,
+  .header-actions {
+    display: none !important;
+  }
+  .app-main,
+  .market-main {
+    max-width: none;
+    padding: 0;
+  }
+  .workbench {
+    display: block;
+  }
+  .workspace-content {
+    padding: 0;
+  }
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  body {
+    background: white;
+  }
+  .page-heading {
+    margin-top: 10px;
+  }
+}

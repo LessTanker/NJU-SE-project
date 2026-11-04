@@ -1,0 +1,48 @@
+/* 个人资料布局与头像信息。 */
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 25px;
+}
+.profile-layout .form-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding-bottom: 10px;
+}
+.profile-avatar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.profile-avatar strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+.profile-avatar span {
+  font-size: 10px;
+  color: #a1ad91;
+}
+.profile-layout form > .button {
+  margin-top: 25px;
+}
+@media (max-width: 1000px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .profile-layout {
+    gap: 15px;
+  }
+  .profile-avatar {
+    gap: 10px;
+  }
+  .profile-avatar > .avatar {
+    font-size: 22px;
+  }
+}

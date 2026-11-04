@@ -1,0 +1,453 @@
+/* 预约与成交：记录卡片、交接进度、联系方式与确认结果。 */
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #e5eadc;
+  border-radius: 6px;
+  background: #f3f6ee;
+}
+.segmented button {
+  border: 0;
+  background: none;
+  border-radius: 4px;
+  color: #9aa78b;
+  font-size: 11px;
+  padding: 9px 17px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.segmented button.active {
+  background: #fff;
+  box-shadow: 0 1px 5px #253e1d0a;
+  color: #57734a;
+}
+.segmented button i {
+  width: 5px;
+  height: 5px;
+  background: #bb9f67;
+  border-radius: 50%;
+}
+.reservation-toolbar {
+  padding: 0 0 22px;
+  border-bottom: 0;
+}
+.reservation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.reservation-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.record-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid #edf0e6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9px;
+  color: #a5ae97;
+  background: #fdfefa;
+}
+.record-header b {
+  font-weight: 400;
+  color: #80916d;
+  margin-left: 6px;
+}
+.record-date {
+  margin-left: 17px;
+  color: #adb69f;
+}
+.reservation-main {
+  padding: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.record-product {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.record-product > img {
+  width: 88px;
+  height: 82px;
+  object-fit: cover;
+  background: #f0f2ea;
+  border-radius: 5px;
+}
+.record-product h3 {
+  font-size: 13px;
+  line-height: 1.8;
+  font-weight: 500;
+}
+.record-product p {
+  font-size: 9px;
+  color: #a4af98;
+  margin-top: 5px;
+}
+.record-product strong {
+  display: block;
+  font-size: 16px;
+  color: #a88258;
+  font-weight: 500;
+  margin-top: 9px;
+}
+.record-product strong > span {
+  font-size: 8px;
+  color: #aeb89e;
+  font-weight: 400;
+  margin-left: 10px;
+}
+.reservation-person {
+  min-width: 120px;
+}
+.reservation-person > span {
+  font-size: 9px;
+  color: #acb49f;
+}
+.reservation-person > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+.reservation-person strong {
+  font-size: 11px;
+  font-weight: 400;
+}
+.progress-track {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 22px 18px;
+  padding: 14px 18px;
+  border-radius: 5px;
+  background: #f8faf4;
+  gap: 12px;
+}
+.progress-track > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  color: #b2bba5;
+  flex: 1;
+}
+.progress-track > div:last-child {
+  flex: 0 1 auto;
+}
+.progress-track > div > span {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dfe7d5;
+  font-size: 9px;
+}
+.progress-track .complete {
+  color: #859972;
+}
+.progress-track .complete > span {
+  background: #e5edda;
+  border-color: #e5edda;
+}
+.progress-track > div:not(:last-child):after {
+  content: '';
+  flex: 1;
+  background: #e0e7d6;
+  height: 1px;
+  margin: 0 8px;
+}
+.reservation-notice {
+  margin: 0 21px 17px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: #ad986f;
+  flex-wrap: wrap;
+  background: #fbf8ef;
+  padding: 12px;
+  border-radius: 4px;
+}
+.reservation-notice strong {
+  font-weight: 500;
+}
+.reservation-notice > span {
+  font-size: 9px;
+  color: #b2aa92;
+  margin-left: auto;
+}
+.contact-panel {
+  margin: 0 21px 17px;
+  background: #f2f6eb;
+  padding: 13px 15px;
+  border-radius: 5px;
+  color: #799263;
+  font-size: 10px;
+}
+.contact-panel > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.contact-panel strong {
+  font-weight: 500;
+}
+.contact-panel > div > span {
+  margin-left: auto;
+  color: #65844f;
+  font-size: 11px;
+}
+.contact-panel p {
+  font-size: 9px;
+  line-height: 1.8;
+  margin-top: 7px;
+  color: #9cab8a;
+}
+.confirmation-row {
+  display: flex;
+  gap: 20px;
+  padding: 0 22px 16px;
+  flex-wrap: wrap;
+}
+.confirmation-row > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: #b4bba9;
+}
+.confirmation-row > span.confirmed {
+  color: #8b9d75;
+}
+.record-reason {
+  padding: 0 21px 15px;
+  font-size: 10px;
+  color: #a6916e;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.record-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 21px;
+  border-top: 1px solid #edf0e6;
+  gap: 14px;
+}
+.record-bottom > span {
+  font-size: 8px;
+  color: #aeb7a1;
+  line-height: 1.8;
+}
+.record-bottom > div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 13px;
+  flex-shrink: 0;
+}
+.record-bottom .button {
+  font-size: 10px;
+  padding: 7px 11px;
+  min-height: 32px;
+}
+.record-bottom .text-button {
+  font-size: 9px;
+}
+.trade-card {
+  border-bottom: 1px solid var(--line);
+}
+.trade-card:last-child {
+  border-bottom: 0;
+}
+.trade-card .record-header {
+  border-top: 0;
+  background: #fafcf7;
+}
+.trade-confirmations {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.trade-confirmations > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: #91a180;
+}
+@media (max-width: 1250px) {
+  .record-bottom {
+    flex-wrap: wrap;
+  }
+  .record-bottom > div {
+    margin-left: auto;
+  }
+}
+@media (max-width: 760px) {
+  .segmented button {
+    font-size: 10px;
+    padding: 9px 12px;
+  }
+  .reservation-toolbar {
+    padding: 0 0 17px;
+    gap: 6px;
+  }
+  .reservation-toolbar > select {
+    font-size: 9px;
+    padding: 8px;
+  }
+  .record-header {
+    padding: 12px 14px;
+    font-size: 8px;
+    align-items: flex-start;
+  }
+  .record-header > span {
+    line-height: 1.8;
+  }
+  .record-date {
+    margin-left: 0;
+    display: block;
+  }
+  .record-header > .badge {
+    font-size: 8px;
+  }
+  .reservation-main {
+    padding: 17px 14px;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .record-product {
+    gap: 12px;
+  }
+  .record-product > img {
+    height: 65px;
+    width: 65px;
+  }
+  .record-product h3 {
+    font-size: 11px;
+  }
+  .record-product p {
+    font-size: 8px;
+  }
+  .record-product strong {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .record-product strong > span {
+    font-size: 7px;
+    margin-left: 7px;
+  }
+  .reservation-person {
+    min-width: 60px;
+  }
+  .reservation-person > span {
+    font-size: 8px;
+  }
+  .reservation-person .avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 9px;
+  }
+  .reservation-person strong {
+    font-size: 9px;
+  }
+  .reservation-person > div {
+    gap: 3px;
+  }
+  .progress-track {
+    margin: 0 14px 14px;
+    padding: 12px 9px;
+    gap: 7px;
+  }
+  .progress-track > div {
+    font-size: 8px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .progress-track > div > span {
+    height: 18px;
+    width: 18px;
+    font-size: 8px;
+  }
+  .progress-track > div:after {
+    margin: 0 2px !important;
+  }
+  .reservation-notice {
+    margin: 0 14px 13px;
+    padding: 10px;
+    font-size: 9px;
+    gap: 5px;
+  }
+  .reservation-notice > span {
+    width: 100%;
+    margin-left: 0;
+    font-size: 8px;
+  }
+  .contact-panel {
+    margin: 0 14px 15px;
+    padding: 12px;
+  }
+  .contact-panel > div > span {
+    margin-left: 0;
+    font-size: 10px;
+    width: 100%;
+  }
+  .contact-panel p {
+    font-size: 8px;
+  }
+  .confirmation-row {
+    padding: 0 14px 13px;
+    gap: 10px;
+  }
+  .confirmation-row > span {
+    font-size: 8px;
+  }
+  .record-bottom {
+    padding: 13px 14px;
+    gap: 11px;
+  }
+  .record-bottom > span {
+    font-size: 8px;
+  }
+  .record-bottom > div {
+    gap: 9px;
+  }
+  .record-bottom .button {
+    font-size: 9px;
+    padding: 7px 9px;
+    min-height: 30px;
+  }
+  .record-bottom .text-button {
+    font-size: 9px;
+  }
+  .record-reason {
+    padding-left: 14px;
+    font-size: 9px;
+  }
+  .trade-card .reservation-main {
+    flex-wrap: wrap;
+  }
+  .trade-confirmations {
+    padding-left: 77px;
+    font-size: 8px;
+    gap: 8px;
+  }
+  .trade-confirmations > span {
+    font-size: 8px;
+  }
+}

@@ -1,0 +1,192 @@
+/* 商品详情：图片、价格、卖家信息、描述与操作。 */
+.detail-page {
+  padding-top: 30px;
+}
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin: 0 0 32px;
+}
+.detail-visual {
+  position: relative;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #efeee7;
+  align-self: start;
+}
+.detail-visual > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.detail-info {
+  padding: 13px 10px 0 0;
+}
+.detail-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.detail-title-row > h1 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.detail-title-row > .badge {
+  flex-shrink: 0;
+  font-size: 16px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  gap: 7px;
+}
+.detail-info h1 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.55;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+.detail-price {
+  color: #b37c55;
+  font-size: 46px;
+  font-weight: 500;
+  margin: 22px 0;
+}
+.detail-price > span {
+  font-size: 26px;
+  margin-right: 6px;
+}
+.detail-seller {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.detail-seller > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.detail-seller strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+.detail-seller > div > span {
+  font-size: 14px;
+  color: #a1ac95;
+}
+.detail-facts {
+  margin: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.detail-facts > div {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+}
+.detail-facts dt {
+  color: #9fa893;
+  width: 96px;
+  flex-shrink: 0;
+}
+.detail-facts dd {
+  margin: 0;
+  color: #65735d;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.detail-description {
+  margin: 25px 0;
+}
+.detail-description h3 {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.detail-description p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #98a08f;
+}
+.detail-actions {
+  display: flex;
+  margin-top: 22px;
+}
+.detail-actions > .button {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+}
+.detail-info > .inline-notice {
+  font-size: 14px;
+}
+.detail-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #a3ad97;
+  font-size: 13px;
+  margin-top: 14px;
+  line-height: 1.8;
+}
+@media (max-width: 1000px) {
+  .detail-layout {
+    gap: 30px;
+  }
+  .detail-info h1 {
+    font-size: 28px;
+  }
+  .detail-facts {
+    gap: 9px;
+  }
+  .detail-description {
+    margin: 17px 0;
+  }
+  .detail-price {
+    margin: 18px 0;
+  }
+}
+@media (max-width: 760px) {
+  .detail-page {
+    padding-top: 20px;
+  }
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 0;
+    margin-bottom: 25px;
+  }
+  .detail-info {
+    padding: 0;
+  }
+  .detail-info h1 {
+    font-size: 28px;
+  }
+  .detail-seller > div > span {
+    font-size: 13px;
+  }
+  .detail-facts > div {
+    font-size: 14px;
+  }
+  .detail-title-row {
+    gap: 12px;
+  }
+  .detail-title-row > .badge {
+    font-size: 15px;
+    padding: 7px 11px;
+  }
+  .detail-price {
+    font-size: 40px;
+  }
+  .detail-description p {
+    font-size: 14px;
+  }
+}

@@ -1,5 +1,8 @@
-/submissions/
-/.tools/
-/ui/node_modules/
-/ui/dist/
-/ui/screenshots/
+submissions/
+.tools/
+
+/src/frontend/node_modules/
+/src/frontend/dist/
+
+/src/backend/.venv/
+/src/backend/app/__pycache__/
