@@ -1,0 +1,73 @@
+@startuml
+!include style.puml
+
+abstract class User {
+  - id : str
+  - role : str
+  - active : bool
+  - reason : str
+  + disable()
+}
+
+class Admin {
+
+  + can()
+}
+
+class Controller {
+  - database : Database
+  - sessions : SessionManager
+  + handleAdmin()
+  - _adminAction()
+}
+
+class SessionManager {
+  - database : Database
+  + revokeUserSessions()
+}
+
+class Item {
+  - seller_id : str
+  - status : str
+  - version : int
+  + takeOffShelfForDisabledSeller()
+  + release()
+}
+
+class Reservation {
+  - item_id : str
+  - buyer_id : str
+  - seller_id : str
+  - status : str
+  - reason : str
+  - ended_at : int
+  + cancelByAdmin()
+}
+
+class Database {
+  - engine : Engine
+  + get()
+  + query()
+  + removeSessions()
+}
+
+class LoginSession {
+  - user_id : str
+
+}
+
+' Row and column constraints; hidden edges carry no business meaning.
+Admin -left-|> User
+Controller -[dashed]right-> Item
+SessionManager -[hidden]right-> Reservation
+Database -[dashed]right-> LoginSession
+Controller -[dashed]up-> User
+Admin -[hidden]down-> Item
+Controller -[dashed]down-> SessionManager
+Reservation -[dashed]up-> Item
+SessionManager -[dashed]down-> Database
+Reservation -[hidden]down-> LoginSession
+
+Controller -[dashed,norank]down-> Reservation
+
+@enduml

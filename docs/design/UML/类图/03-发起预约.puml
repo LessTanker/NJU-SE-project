@@ -1,0 +1,64 @@
+@startuml
+!include style.puml
+
+abstract class User {
+  - id : str
+  - active : bool
+  - phone : str
+  - wechat : str
+  + hasContact()
+}
+
+class RegularUser {
+
+  + can()
+}
+
+class Item {
+  - id : str
+  - seller_id : str
+  - price : float
+  - status : str
+  - version : int
+  + hold()
+  + createSnapshot()
+}
+
+class Reservation {
+  - item_id : str
+  - buyer_id : str
+  - seller_id : str
+  - request_id : str
+  - price : float
+  - snapshot : dict
+  - status : str
+  - created_at : int
+  + create()
+}
+
+class Controller {
+  - database : Database
+  + handleReservation()
+  - _reservationAction()
+}
+
+class Database {
+  - engine : Engine
+  + get()
+  + query()
+  + save()
+}
+
+' Row and column constraints; hidden edges carry no business meaning.
+RegularUser -left-|> User
+Reservation -[dashed]left-> Item
+Controller -[dashed]right-> Database
+Item -[dashed]up-> User
+RegularUser -[hidden]down-> Reservation
+Controller -[dashed]up-> Item
+Reservation -[hidden]down-> Database
+
+Item -[dashed,norank]up-> RegularUser
+Controller -[dashed,norank]up-> Reservation
+
+@enduml

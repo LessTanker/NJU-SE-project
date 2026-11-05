@@ -1,0 +1,11 @@
+top to bottom direction
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam classAttributeIconSize 10
+skinparam nodesep 28
+skinparam ranksep 28
+skinparam minClassWidth 180
+skinparam sameClassWidth true
+skinparam linetype polyline
+hide empty members
+hide stereotype

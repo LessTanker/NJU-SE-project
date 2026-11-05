@@ -1,0 +1,48 @@
+@startuml
+!include style.puml
+
+class Admin {
+  - active : bool
+  + can()
+}
+
+class Item {
+  - id : str
+  - status : str
+  - reason : str
+  - version : int
+  + removeViolation()
+  + release()
+  + createSnapshot()
+}
+
+class Controller {
+  - database : Database
+  + handleAdmin()
+  - _adminAction()
+}
+
+class Reservation {
+  - item_id : str
+  - status : str
+  - reason : str
+  - ended_at : int
+  + cancelByAdmin()
+}
+
+class Database {
+  - engine : Engine
+  + get()
+  + query()
+}
+
+' Row and column constraints; hidden edges carry no business meaning.
+Item -[dashed]left-> Admin
+Controller -[dashed]right-> Reservation
+Admin -[hidden]down-> Controller
+Reservation -[dashed]up-> Item
+Controller -[dashed]down-> Database
+
+Controller -[dashed,norank]up-> Item
+
+@enduml

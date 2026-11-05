@@ -1,0 +1,41 @@
+@startuml
+!include style.puml
+
+class Controller {
+  - database : Database
+  + queryAdmin()
+  - _adminQuery()
+}
+
+class Database {
+  - engine : Engine
+  + statistics()
+}
+
+abstract class User {
+  - role : str
+  - active : bool
+
+}
+
+class Item {
+  - category : str
+  - status : str
+
+}
+
+class Trade {
+  - completed_at : int
+
+}
+
+' Row and column constraints; hidden edges carry no business meaning.
+Controller -[dashed]right-> Database
+Database -[dashed]right-> User
+Item -[hidden]right-> Trade
+Controller -[hidden]down-> Item
+Database -[dashed]down-> Trade
+
+Database -[dashed,norank]down-> Item
+
+@enduml

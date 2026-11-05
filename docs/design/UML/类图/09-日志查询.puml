@@ -1,0 +1,38 @@
+@startuml
+!include style.puml
+
+abstract class User {
+  - role : str
+  - active : bool
+
+}
+
+class Controller {
+  - database : Database
+  + queryAdmin()
+  - _logs()
+}
+
+class Log {
+  - actor_id : str
+  - type : str
+  - at : int
+  - target_id : str
+  - detail : str
+  - result : str
+
+}
+
+class Database {
+  - engine : Engine
+  + query()
+}
+
+' Row and column constraints; hidden edges carry no business meaning.
+Controller -[dashed]left-> User
+Database -[dashed]left-> Log
+User -[hidden]down-> Log
+Controller -[dashed]down-> Database
+
+
+@enduml

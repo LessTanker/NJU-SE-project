@@ -1,0 +1,57 @@
+@startuml
+!include style.puml
+
+abstract class User {
+  - id : str
+  - username : str
+  - password : str
+  - active : bool
+
+}
+
+class PasswordHasher {
+  - _hasher : PasswordHash
+  - _dummy : str
+  + verifyPassword()
+}
+
+class Controller {
+  - database : Database
+  - sessions : SessionManager
+  - passwords : PasswordHasher
+  + handleAccount()
+  - _account()
+}
+
+class SessionManager {
+  - database : Database
+  + createSession()
+  - _hash()
+}
+
+class Database {
+  - engine : Engine
+  + query()
+  + save()
+}
+
+class LoginSession {
+  - token : str
+  - user_id : str
+  - expires_at : int
+
+}
+
+' Row and column constraints; hidden edges carry no business meaning.
+User -[hidden]right-> PasswordHasher
+Controller -[dashed]right-> SessionManager
+Database -[hidden]right-> LoginSession
+Controller -[dashed]up-> User
+PasswordHasher -[hidden]down-> SessionManager
+Controller -[dashed]down-> Database
+SessionManager -[dashed]down-> LoginSession
+
+Controller -[dashed,norank]up-> PasswordHasher
+SessionManager -[dashed,norank]down-> Database
+
+@enduml

@@ -1,0 +1,56 @@
+@startuml
+!include style.puml
+
+abstract class User {
+  - id : str
+  - active : bool
+
+}
+
+class RegularUser {
+
+  + can()
+}
+
+class Controller {
+  - database : Database
+  + handleItem()
+  - _itemAction()
+}
+
+class Item {
+  - seller_id : str
+  - title : str
+  - category : str
+  - price : float
+  - image : str
+  - status : str
+  - version : int
+  + updateDetails()
+  + createSnapshot()
+}
+
+class Database {
+  - engine : Engine
+  + get()
+  + query()
+  + save()
+}
+
+class ItemValidator {
+
+  + validatePrice()
+  + validateImage()
+}
+
+' Row and column constraints; hidden edges carry no business meaning.
+RegularUser -left-|> User
+Controller -[dashed]right-> Item
+Database -[hidden]right-> ItemValidator
+User -[hidden]down-> Controller
+Item -[dashed]up-> RegularUser
+Controller -[dashed]down-> Database
+Item -[dashed]down-> ItemValidator
+
+
+@enduml
