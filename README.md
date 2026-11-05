@@ -20,6 +20,6 @@ start.ps1       本地启动脚本
 .\start.ps1 -Demo
 ```
 
-访问 <http://127.0.0.1:8000/>，接口文档位于 `/docs`。
+访问 <http://127.0.0.1:8000/>。
 
 演示账号：`lin`、`chen`、`zhou`、`admin`，密码均为 `demo123`。

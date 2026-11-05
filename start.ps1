@@ -24,7 +24,5 @@ if (-not $env:DATABASE_URL -and (Test-Path -LiteralPath $pgPasswordFile)) {
 if ($Demo) { $env:DEMO_MODE = 'true' }
 Push-Location -LiteralPath $backendRoot
 try {
-    & $pythonExecutable -m app.cli migrate
-    if ($LASTEXITCODE -ne 0) { throw 'Database migration failed.' }
-    & $pythonExecutable -m uvicorn app.main:app --host 127.0.0.1 --port $Port
+    & $pythonExecutable -m uvicorn app.asgi:app --host 127.0.0.1 --port $Port
 } finally { Pop-Location }

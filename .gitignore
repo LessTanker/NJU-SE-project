@@ -6,3 +6,4 @@ submissions/
 
 /src/backend/.venv/
 /src/backend/app/__pycache__/
+__pycache__/

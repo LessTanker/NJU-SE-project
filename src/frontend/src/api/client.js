@@ -14,8 +14,9 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
     throw new Error('连接中断，操作结果可能尚未确认；恢复连接后请先查询个人记录。');
   }
   const data = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(data?.detail || '服务暂不可用，请稍后查询最新结果。');
-  return data;
+  if (!response.ok || data?.ok === false)
+    throw new Error(data?.error?.message || '服务暂不可用，请稍后查询最新结果。');
+  return data?.data;
 }
 
 export function query(path, values) {
@@ -28,21 +29,18 @@ export function query(path, values) {
 
 export function execute(command, state) {
   const c = command;
-  const itemId = encodeURIComponent(c.itemId || '');
-  const reservationId = encodeURIComponent(c.reservationId || '');
-  const userId = encodeURIComponent(c.userId || '');
   const version =
     c.version ?? c.fields?.version ?? state.items.find((item) => item.id === c.itemId)?.version;
   const post = (path, body = {}) => request(path, { method: 'POST', body });
   switch (c.type) {
     case 'LOGIN':
     case 'REGISTER':
-      return post('/auth/' + c.type.toLowerCase(), { username: c.username, password: c.password });
+      return post('/account', { action: c.type.toLowerCase(), username: c.username, password: c.password });
     case 'LOGOUT':
-      return post('/auth/logout');
+      return post('/account', { action: 'logout' });
     case 'PROFILE': {
       const { name, department, phone, wechat } = c;
-      return request('/profile', { method: 'PATCH', body: { name, department, phone, wechat } });
+      return post('/account', { action: 'updateProfile', name, department, phone, wechat });
     }
     case 'SAVE_ITEM': {
       const fields = Object.fromEntries(
@@ -50,33 +48,34 @@ export function execute(command, state) {
           (key) => [key, c.fields[key] ?? ''],
         ),
       );
-      return request('/items' + (c.itemId ? '/' + itemId : ''), {
-        method: c.itemId ? 'PUT' : 'POST',
-        body: { fields, submit: c.submit, version },
-      });
+      return post('/items', { action: 'save', itemId: c.itemId || null, fields, submit: c.submit, version });
     }
     case 'WITHDRAW':
     case 'OFFSHELF':
+      return post('/items', {
+        action: c.type === 'WITHDRAW' ? 'withdraw' : 'takeOffShelf', itemId: c.itemId, version,
+      });
     case 'REVIEW':
     case 'VIOLATION':
-      return post(`/items/${itemId}/${c.type.toLowerCase()}`, {
-        version,
+      return post('/admin', {
+        action: c.type === 'REVIEW' ? 'review' : 'removeViolation', itemId: c.itemId, version,
         reason: c.reason || '',
-        approved: c.approved,
+        ...(c.type === 'REVIEW' ? { approved: c.approved } : {}),
       });
     case 'RESERVE':
-      return post('/reservations?itemId=' + itemId, { requestId: c.requestId, version });
+      return post('/reservations', { action: 'create', itemId: c.itemId, requestId: c.requestId, version });
     case 'ACCEPT':
     case 'REJECT':
     case 'CANCEL':
     case 'CONFIRM':
-      return post(`/reservations/${reservationId}/${c.type.toLowerCase()}`, {
-        reason: c.reason || '',
+      return post('/reservations', {
+        action: c.type.toLowerCase(), reservationId: c.reservationId,
+        ...(['REJECT', 'CANCEL'].includes(c.type) ? { reason: c.reason || '' } : {}),
       });
     case 'DISABLE_USER':
-      return post(`/admin/users/${userId}/disable`, { reason: c.reason || '' });
+      return post('/admin', { action: 'disableUser', userId: c.userId, reason: c.reason || '' });
     case 'INSPECT':
-      return post(`/admin/users/${userId}/inspect`, { reason: c.reason || '' });
+      return post('/admin', { action: 'inspectUser', userId: c.userId, reason: c.reason || '' });
     default:
       throw new Error('未知操作');
   }

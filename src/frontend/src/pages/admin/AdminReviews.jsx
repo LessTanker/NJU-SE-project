@@ -10,7 +10,7 @@ import { money } from '../../utils/format.js';
 export function AdminReviews() {
   const { state, run, askReason } = useApp();
   const today = localDay(Date.now());
-  const { data: stats } = useResource('/admin/stats?start=' + today + '&end=' + today);
+  const { data: stats } = useResource('/admin?view=statistics&start=' + today + '&end=' + today);
   const [selected, setSelected] = useState(null);
   const items = state.items.filter((item) => item.status === '待审');
   const item = state.items.find((row) => row.id === selected && row.status === '待审');

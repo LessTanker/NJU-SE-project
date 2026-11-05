@@ -11,7 +11,7 @@ export function AdminStats() {
   const [range, setRange] = useState({ start: localDay(Date.now() - DAY * 30), end: today });
   const invalid = range.start > range.end;
   const { data, error } = useResource(
-    invalid || !range.start || !range.end ? null : query('/admin/stats', range),
+    invalid || !range.start || !range.end ? null : query('/admin', { view: 'statistics', ...range }),
   );
   const counts = data?.counts || CATEGORIES.map((category) => ({ category, count: 0 }));
   const tradeCount = data?.tradeCount || 0;

@@ -16,7 +16,7 @@ export function AdminLogs() {
   const { data, error } = useResource(
     invalid
       ? null
-      : query('/admin/logs', { ...filters, kind: filters.type, type: undefined, page }),
+      : query('/admin', { ...filters, view: 'logs', kind: filters.type, type: undefined, page }),
   );
   const rows = data?.rows || [];
   return (
