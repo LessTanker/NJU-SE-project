@@ -1,9 +1,13 @@
-submissions/
-.tools/
+/submissions/
+/.tools/
 
 /src/frontend/node_modules/
 /src/frontend/dist/
-
 /src/backend/.venv/
-/src/backend/app/__pycache__/
+/src/backend/.test-*/
+
 __pycache__/
+.hypothesis/
+.ruff_cache/
+.coverage
+.coverage.*

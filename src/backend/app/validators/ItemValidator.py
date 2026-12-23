@@ -38,6 +38,7 @@ class ItemValidator:
             binascii.Error,
             UnidentifiedImageError,
             OSError,
+            SyntaxError,
             Image.DecompressionBombError,
         ):
             raise BusinessException("无法读取图片", 422) from None

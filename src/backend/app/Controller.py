@@ -256,7 +256,8 @@ class Controller:
                 if itemId
                 else Item(seller_id=user.id, created_at=now, version=0)
             )
-            before = {"status": item.status, "price": str(item.price)}
+            previousPrice = item.price
+            before = {"status": item.status, "price": str(previousPrice)}
             fields = data["fields"]
             item.updateDetails(
                 user, fields, data["version"] if itemId else 0, data["submit"]
@@ -282,7 +283,7 @@ class Controller:
                 f"{before} → 状态={item.status}, 价格={item.price}",
                 now,
             )
-            if before["price"] not in ("None", str(item.price)):
+            if previousPrice is not None and previousPrice != item.price:
                 self._log(
                     session,
                     user,
@@ -428,6 +429,7 @@ class Controller:
                     row.cancelByAdmin(
                         user, "商品违规下架：" + data["reason"], now, item
                     )
+                    self._log(session, None, "系统取消", row.id, row.reason, now)
                 kind = "违规下架"
             self._log(
                 session,

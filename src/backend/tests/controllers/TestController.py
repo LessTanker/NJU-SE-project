@@ -1,7 +1,11 @@
 import asyncio
+import base64
+import io
 import unittest
 from pathlib import Path
 from uuid import uuid4
+
+from PIL import Image
 
 from app.ApiApplication import ApiApplication
 from app.Database import Database
@@ -437,6 +441,40 @@ class TestController(unittest.IsolatedAsyncioTestCase):
                 "在售", self.database.get(session, Item, item["id"]).status
             )
 
+    async def test_price_log_only_records_a_change_in_amount(self):
+        draft = {"action": "save", "fields": {"title": "价格测试", "price": "12.30"}}
+        item = await self._post("seller", "/api/items", draft, 201)
+        draft.update(itemId=item["id"], version=item["version"])
+        draft["fields"]["price"] = "12.3"
+        item = await self._post("seller", "/api/items", draft)
+        draft.update(version=item["version"])
+        draft["fields"]["price"] = "13.00"
+        await self._post("seller", "/api/items", draft)
+
+        with self.database.transaction() as session:
+            logs = self.database.query(
+                session, Log, (Log.target_id == item["id"], Log.type == "改价")
+            )["rows"]
+            self.assertEqual(["12.30 → 13.00"], [log.detail for log in logs])
+
+    async def test_corrupt_png_returns_validation_error_and_saves_no_draft(self):
+        with io.BytesIO() as buffer:
+            Image.new("RGB", (1, 1), "white").save(buffer, "PNG")
+            raw = bytearray(buffer.getvalue())
+        raw[raw.index(b"IDAT") + len(b"IDAT")] ^= 1
+        image = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+        title = "损坏图片测试"
+        status, body, _ = await self.clients["seller"].request(
+            "POST",
+            "/api/items",
+            {"action": "save", "fields": {"title": title, "image": image}},
+        )
+        self.assertEqual(422, status, body)
+        self.assertEqual("INVALID_INPUT", body["error"]["code"])
+        with self.database.transaction() as session:
+            result = self.database.query(session, Item, (Item.title == title,))
+            self.assertEqual(0, result["total"])
+
     async def test_violation_disabling_inspection_and_admin_queries(self):
         item = await self._published()
         row = await self._reservation(item)
@@ -456,6 +494,13 @@ class TestController(unittest.IsolatedAsyncioTestCase):
             )
             self.assertEqual(
                 "违规下架", self.database.get(session, Item, item["id"]).status
+            )
+            logs = self.database.query(
+                session, Log, (Log.target_id == row["id"], Log.type == "系统取消")
+            )["rows"]
+            self.assertEqual(
+                [("system", "商品违规下架：违规", "成功")],
+                [(log.actor_id, log.detail, log.result) for log in logs],
             )
         await self._post(
             "seller",
