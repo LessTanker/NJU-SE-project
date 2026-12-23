@@ -4,6 +4,8 @@
 /src/frontend/node_modules/
 /src/frontend/dist/
 /src/backend/.venv/
+/src/backend/wheels/
+/src/backend/requirements.txt
 /src/backend/.test-*/
 
 __pycache__/
